@@ -1,0 +1,12 @@
+[project]
+name = "dclr-negative-result-artifact"
+version = "0.1.0"
+description = "Prototype artifact for predecessor recovery in a finite-field logistic-map ratchet candidate."
+requires-python = ">=3.10"
+dependencies = ["cryptography>=42.0.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+

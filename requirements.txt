@@ -1,0 +1,5 @@
+cryptography>=42.0.0
+pytest>=8.0.0
+# Optional for downstream analysis of benchmark CSV files:
+# pandas>=2.0.0
+
