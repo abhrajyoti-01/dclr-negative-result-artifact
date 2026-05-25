@@ -35,6 +35,14 @@ This code makes no claim about Signal, ML-KEM, HKDF, AES-GCM, ChaCha20-Poly1305,
 
 The artifact uses AES-256-GCM only to model authenticated transcript entries. The experiment does not evaluate AES-GCM security.
 
+## Why DCLR is insecure
+
+1. Failure of forward secrecy.
+A secure messaging ratchet must prevent an attacker who compromises the current state from recovering past message keys. DCLR fails this requirement because its finite-field chaotic update is a low-degree algebraic map. Given a later state, an attacker can efficiently enumerate predecessor states by solving polynomial equations over the finite field. For the quadratic logistic map, this reduces to modular square-root extraction. Public authenticated transcripts then let the attacker prune false branches and recover the historical state path.
+
+2. The obvious fixes collapse the design.
+Using an extractor or hash only to derive message keys may improve key uniformity, but it does not make the state transition one-way. If the attacker recovers earlier states, they can simply rerun the same public extractor and obtain the same message keys. To actually restore forward secrecy, the hash/KDF must be placed inside the state update itself, for example x_{i+1} = H(f(x_i) || ctx_i). But then the security comes from the hash/KDF, not from the chaotic map, and the construction effectively becomes a conventional hash-based ratchet. That removes the original performance argument for DCLR.
+
 ## DCLR Recovery Setting
 
 The recovery procedure is given:
